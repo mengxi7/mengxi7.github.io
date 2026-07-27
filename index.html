@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yang Huang</title>
-  <meta name="description" content="Yang Huang - PhD candidate working on machine learning for combinatorial optimization, with current interests in quantitative finance and trading.">
+  <meta name="description" content="Yang Huang - PhD candidate working on generative models, reinforcement learning, and discrete optimization, currently studying discrete diffusion for ATSP permutation generation.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,7 +12,7 @@
     <header class="hero">
       <div>
         <h1>Yang Huang</h1>
-        <p class="subtitle">PhD Candidate · ML for Optimization · Quantitative Finance Interest</p>
+        <p class="subtitle">PhD Candidate · Generative Models and Discrete Optimization · Quantitative Finance Interest</p>
         <p class="affiliation">Institute of Automation, Chinese Academy of Sciences</p>
       </div>
       <nav class="links" aria-label="Profile links">
@@ -29,16 +29,19 @@
       <h2>About</h2>
       <p>
         I am a PhD candidate at the Institute of Automation, Chinese Academy of Sciences,
-        working on machine learning methods for graph combinatorial optimization.
-        My current research focuses on graph neural networks, reinforcement learning,
-        continuous relaxations, optimal transport, stochastic control, and local search for
-        NP-hard graph optimization problems such as Maximum Independent Set, Maximum Cut,
-        and Maximum Clique.
+        working on generative models, reinforcement learning, and discrete optimization.
+        My research combines graph neural networks, optimal transport, stochastic control,
+        discrete diffusion, and local search to build learning-based solvers for graph and
+        permutation optimization problems.
       </p>
       <p>
-        Through these projects, I have worked on learning-based optimizers that combine
-        optimization formulations, neural inference, stochastic sampling, and empirical evaluation.
-        I am now learning about quantitative finance and trading, with a particular focus on how
+        My previous work studied OT-guided diffusion and learned destroy-and-repair for MIS,
+        MaxCut, and MaxClique. I am currently developing a discrete diffusion model for ATSP
+        permutation generation, using random-swap noising and neural iterative denoising to
+        generate low-cost feasible tours without optimal-tour supervision.
+      </p>
+      <p>
+        I am also learning about quantitative finance and trading, with a particular focus on how
         machine learning and optimization methods can be applied to portfolio construction,
         constrained allocation, market simulation, and decision-making under uncertainty.
       </p>
@@ -62,6 +65,7 @@
         <span>QUBO Optimization</span>
         <span>Optimal Transport</span>
         <span>Stochastic Control</span>
+        <span>Discrete Diffusion Models</span>
         <span>Local Search</span>
       </div>
     </section>
@@ -101,16 +105,6 @@
     <section id="projects">
       <h2>Selected Projects</h2>
       <article class="project">
-        <h3>OT-Guided Stochastic Control for Graph Optimization</h3>
-        <ul>
-          <li>Unified MIS, MaxCut, and MaxClique as QUBO objectives with exact multilinear relaxations.</li>
-          <li>Derived controlled diffusion dynamics from an entropic OT / Schrödinger bridge perspective.</li>
-          <li>Used Laplace approximation and GNN amortization to obtain scalable control policies.</li>
-          <li>Evaluated on RB, ER, and BA graph distributions with competitive solution quality.</li>
-        </ul>
-      </article>
-
-      <article class="project">
         <h3>Learned Destroy and Repair for Multilinear QUBO</h3>
         <ul>
           <li>Designed a recurrent repair network trained by the original multilinear QUBO objective.</li>
@@ -121,12 +115,22 @@
       </article>
 
       <article class="project">
-        <h3>Relational Attention Learned Optimizer for ATSP</h3>
+        <h3>OT-Guided Stochastic Control for Graph Optimization</h3>
         <ul>
-          <li>Formulated asymmetric TSP as a city-position assignment QUBO over permutation matrices.</li>
-          <li>Designed relational attention over forward, backward, same-city, and same-position relations.</li>
-          <li>Combined relaxed ATSP objectives, row/column penalties, binary regularization, and Sinkhorn projection.</li>
-          <li>Exploring two-stage untied unrolled optimizers for construction and refinement.</li>
+          <li>Unified MIS, MaxCut, and MaxClique as QUBO objectives with exact multilinear relaxations.</li>
+          <li>Derived controlled diffusion dynamics from an entropic OT / Schrödinger bridge perspective.</li>
+          <li>Used Laplace approximation and GNN amortization to obtain scalable control policies.</li>
+          <li>Evaluated on RB, ER, and BA graph distributions with competitive solution quality.</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <h3>Discrete Diffusion Model for ATSP Permutation Generation</h3>
+        <ul>
+          <li>Learn to generate low-cost ATSP tours from random permutations without optimal-tour supervision.</li>
+          <li>Define a discrete noising process with lazy random swaps so every noising and denoising state remains a feasible tour.</li>
+          <li>Construct reverse noising trajectories from low-energy tours and train a neural network to learn iterative denoising from uniform random permutations.</li>
+          <li>Predict swap probabilities from the directed cost matrix, current-tour topology, and diffusion timestep; currently evaluating solution quality, diversity, and stability on ATSP-8/10.</li>
         </ul>
       </article>
     </section>

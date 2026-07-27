@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>黄洋</title>
-  <meta name="description" content="黄洋 - 中国科学院自动化研究所博士在读，研究机器学习与组合优化，目前关注金融量化交易方向并寻找相关实习机会。">
+  <meta name="description" content="黄洋 - 中国科学院自动化研究所博士在读，研究生成模型、强化学习与离散组合优化，当前探索面向 ATSP 排列生成的离散扩散模型。">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,7 +12,7 @@
     <header class="hero">
       <div>
         <h1>黄洋 <span class="han-name">Yang Huang</span></h1>
-        <p class="subtitle">博士在读 · 机器学习与组合优化 · 关注金融量化交易</p>
+        <p class="subtitle">博士在读 · 生成模型与离散优化 · 关注金融量化交易</p>
         <p class="affiliation">中国科学院自动化研究所，复杂系统认知与决策国家级重点实验室</p>
       </div>
       <nav class="links" aria-label="个人链接">
@@ -29,12 +29,16 @@
       <h2>个人简介</h2>
       <p>
         我是中国科学院自动化研究所博士在读，研究方向包括生成模型、强化学习与离散优化。
-        我的工作主要关注如何将图神经网络、最优传输、随机控制、连续松弛和局部搜索结合起来，
-        为 Maximum Independent Set、Maximum Cut、Maximum Clique 等 NP-hard 图组合优化问题构建高效的学习型求解器。
+        我的工作主要关注如何将图神经网络、最优传输、随机控制、离散扩散和局部搜索结合起来，
+        为图优化与排列优化问题构建高效的学习型求解器。
       </p>
       <p>
-        通过这些项目，我过去主要做的是 learning-based optimizer：将优化建模、神经网络推理、随机采样和系统实验评测结合起来，
-        用于求解复杂离散优化问题。目前我正在系统学习金融量化交易相关知识，尤其关注机器学习和优化方法在组合构建、
+        此前我围绕 MIS、MaxCut 和 MaxClique 研究了 OT-guided diffusion 与 learned Destroy-and-Repair；
+        当前正在探索面向 ATSP 排列生成的离散 diffusion model，通过 random-swap 加噪和神经迭代去噪，
+        在不使用最优 tour 标签的条件下生成低代价可行解。
+      </p>
+      <p>
+        我也在系统学习金融量化交易相关知识，尤其关注机器学习和优化方法在组合构建、
         约束资产配置、市场模拟以及不确定环境下决策中的应用。
       </p>
       <p>
@@ -57,7 +61,7 @@
         <span>最优传输</span>
         <span>随机控制</span>
         <span>局部搜索</span>
-        <span>Sinkhorn Projection</span>
+        <span>离散 Diffusion Model</span>
       </div>
     </section>
 
@@ -95,16 +99,6 @@
     <section id="projects">
       <h2>代表项目</h2>
       <article class="project">
-        <h3>基于 OT 与随机控制的图组合优化框架</h3>
-        <ul>
-          <li>将 MIS、MaxCut、MaxClique 统一建模为多线性 QUBO，并在连续域保持原问题最优解结构。</li>
-          <li>从熵正则 OT / Schrödinger bridge 推导受控扩散采样，使粒子显式朝低能量解区域移动。</li>
-          <li>用 Laplace 近似将高维条件期望转化为 proximal energy-minimization 子问题，并由 GNN 摊还求解。</li>
-          <li>在 RB、ER、BA 图分布上验证了解质量和推理效率。</li>
-        </ul>
-      </article>
-
-      <article class="project">
         <h3>面向多线性 QUBO 的 Learned Destroy and Repair</h3>
         <ul>
           <li>设计 recurrent repair network，以原始 relaxed QUBO objective 训练神经能量优化器。</li>
@@ -115,12 +109,22 @@
       </article>
 
       <article class="project">
-        <h3>面向 ATSP 的 Relational Attention Learned Optimizer</h3>
+        <h3>基于 OT 与随机控制的图组合优化框架</h3>
         <ul>
-          <li>将 Asymmetric TSP 表示为 city-position assignment-QUBO，合法 tour 对应 permutation matrix。</li>
-          <li>显式建模 forward transition、backward transition、same-city、same-position 四类关系。</li>
-          <li>结合 relaxed ATSP objective、row/column constraint penalty、binary regularization 与 Sinkhorn projection 训练 soft assignment refinement。</li>
-          <li>探索 two-stage untied unrolled optimizer，将粗构造和局部改进拆分为两个不同阶段。</li>
+          <li>将 MIS、MaxCut、MaxClique 统一建模为多线性 QUBO，并在连续域保持原问题最优解结构。</li>
+          <li>从熵正则 OT / Schrödinger bridge 推导受控扩散采样，使粒子显式朝低能量解区域移动。</li>
+          <li>用 Laplace 近似将高维条件期望转化为 proximal energy-minimization 子问题，并由 GNN 摊还求解。</li>
+          <li>在 RB、ER、BA 图分布上验证了解质量和推理效率。</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <h3>面向 ATSP 排列生成的离散 Diffusion Model</h3>
+        <ul>
+          <li>在不使用最优 tour 标签的条件下，学习从随机排列逐步生成低代价 ATSP tour。</li>
+          <li>以 lazy random swap 构造离散加噪过程，使加噪与去噪轨迹中的每个状态始终为合法 tour。</li>
+          <li>从低能量 tour 分布定义反向加噪路径，并训练神经网络学习从均匀随机排列出发的迭代去噪过程。</li>
+          <li>结合有向 cost matrix、当前 tour 拓扑和 diffusion timestep 预测 swap 概率，当前在 ATSP-8/10 上验证解质量、采样多样性与训练稳定性。</li>
         </ul>
       </article>
     </section>
