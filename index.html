@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yang Huang</title>
-  <meta name="description" content="Yang Huang - PhD candidate working on generative models, reinforcement learning, and discrete optimization, currently studying discrete diffusion for ATSP permutation generation.">
+  <meta name="description" content="Yang Huang - PhD candidate working on generative models, reinforcement learning, and discrete optimization, currently developing a unified QUBO solver with graph attention and mixture of experts.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -31,14 +31,14 @@
         I am a PhD candidate at the Institute of Automation, Chinese Academy of Sciences,
         working on generative models, reinforcement learning, and discrete optimization.
         My research combines graph neural networks, optimal transport, stochastic control,
-        discrete diffusion, and local search to build learning-based solvers for graph and
-        permutation optimization problems.
+        graph attention, and local search to build learning-based solvers for graph
+        combinatorial optimization problems.
       </p>
       <p>
         My previous work studied OT-guided diffusion and learned destroy-and-repair for MIS,
-        MaxCut, and MaxClique. I am currently developing a discrete diffusion model for ATSP
-        permutation generation, using random-swap noising and neural iterative denoising to
-        generate low-cost feasible tours without optimal-tour supervision.
+        MaxCut, and MaxClique. I am currently developing a unified neural combinatorial
+        optimization solver that takes QUBO coefficients as input and uses graph attention
+        and dynamically routed experts to solve all three tasks with one shared model.
       </p>
       <p>
         I am also learning about quantitative finance and trading, with a particular focus on how
@@ -65,7 +65,7 @@
         <span>QUBO Optimization</span>
         <span>Optimal Transport</span>
         <span>Stochastic Control</span>
-        <span>Discrete Diffusion Models</span>
+        <span>Mixture of Experts</span>
         <span>Local Search</span>
       </div>
     </section>
@@ -125,12 +125,12 @@
       </article>
 
       <article class="project">
-        <h3>Discrete Diffusion Model for ATSP Permutation Generation</h3>
+        <h3>Unified Neural Combinatorial Optimization with GAT-MoE</h3>
         <ul>
-          <li>Learn to generate low-cost ATSP tours from random permutations without optimal-tour supervision.</li>
-          <li>Define a discrete noising process with lazy random swaps so every noising and denoising state remains a feasible tour.</li>
-          <li>Construct reverse noising trajectories from low-energy tours and train a neural network to learn iterative denoising from uniform random permutations.</li>
-          <li>Predict swap probabilities from the directed cost matrix, current-tour topology, and diffusion timestep; currently evaluating solution quality, diversity, and stability on ATSP-8/10.</li>
+          <li>Unified MIS, MaxClique, and MaxCut with direct QUBO coefficient inputs and one shared model, without task labels.</li>
+          <li>Extended X2GNN with shared GIN aggregation and dynamically routed experts for graph and cross-particle attention.</li>
+          <li>Trained on approximately 250-node graphs and tested one checkpoint on 3,000 graphs; all six mean scores differed from single-task X2GNN by less than 0.54% under matched candidate budgets and identical greedy postprocessing.</li>
+          <li>Evaluated frozen-model transfer on 297 weighted MaxCut / Max-2-SAT instances, with objective checks and heuristic baselines; transfer quality depends on the coefficient distribution.</li>
         </ul>
       </article>
     </section>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>黄洋</title>
-  <meta name="description" content="黄洋 - 中国科学院自动化研究所博士在读，研究生成模型、强化学习与离散组合优化，当前探索面向 ATSP 排列生成的离散扩散模型。">
+  <meta name="description" content="黄洋 - 中国科学院自动化研究所博士在读，研究生成模型、强化学习与离散组合优化，当前研究基于系数输入与 GAT-MoE 的统一 QUBO 求解器。">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -29,13 +29,13 @@
       <h2>个人简介</h2>
       <p>
         我是中国科学院自动化研究所博士在读，研究方向包括生成模型、强化学习与离散优化。
-        我的工作主要关注如何将图神经网络、最优传输、随机控制、离散扩散和局部搜索结合起来，
-        为图优化与排列优化问题构建高效的学习型求解器。
+        我的工作主要关注如何将图神经网络、最优传输、随机控制、图注意力和局部搜索结合起来，
+        为图组合优化问题构建高效的学习型求解器。
       </p>
       <p>
         此前我围绕 MIS、MaxCut 和 MaxClique 研究了 OT-guided diffusion 与 learned Destroy-and-Repair；
-        当前正在探索面向 ATSP 排列生成的离散 diffusion model，通过 random-swap 加噪和神经迭代去噪，
-        在不使用最优 tour 标签的条件下生成低代价可行解。
+        当前研究直接输入 QUBO 系数的统一神经组合优化求解器，结合图内注意力、跨粒子交互与动态专家路由，
+        用一套共享权重求解三个任务，并评估其跨规模泛化和加权问题迁移能力。
       </p>
       <p>
         我也在系统学习金融量化交易相关知识，尤其关注机器学习和优化方法在组合构建、
@@ -61,7 +61,7 @@
         <span>最优传输</span>
         <span>随机控制</span>
         <span>局部搜索</span>
-        <span>离散 Diffusion Model</span>
+        <span>混合专家（MoE）</span>
       </div>
     </section>
 
@@ -119,12 +119,12 @@
       </article>
 
       <article class="project">
-        <h3>面向 ATSP 排列生成的离散 Diffusion Model</h3>
+        <h3>基于系数输入与 GAT-MoE 的统一神经组合优化求解器</h3>
         <ul>
-          <li>在不使用最优 tour 标签的条件下，学习从随机排列逐步生成低代价 ATSP tour。</li>
-          <li>以 lazy random swap 构造离散加噪过程，使加噪与去噪轨迹中的每个状态始终为合法 tour。</li>
-          <li>从低能量 tour 分布定义反向加噪路径，并训练神经网络学习从均匀随机排列出发的迭代去噪过程。</li>
-          <li>结合有向 cost matrix、当前 tour 拓扑和 diffusion timestep 预测 swap 概率，当前在 ATSP-8/10 上验证解质量、采样多样性与训练稳定性。</li>
+          <li>直接输入 QUBO 系数与变量概率，用一套共享权重求解 MIS、MaxClique、MaxCut，无需任务标签。</li>
+          <li>在 X2GNN 基础上结合共享 GIN、图内注意力与跨粒子注意力，为两类 GAT 配置动态 Top-1 专家路由。</li>
+          <li>仅在约 250 节点图上训练，同一检查点完成 3000 张图测试；在匹配候选预算、相同贪心后处理下，六项均值与单任务 X2GNN 的相对差异均小于 0.54%。</li>
+          <li>完成 297 个加权 MaxCut / Max-2-SAT 实例的冻结模型迁移测试，建立目标复算与启发式基线对照，分析系数分布对迁移效果的影响。</li>
         </ul>
       </article>
     </section>
