@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yang Huang</title>
-  <meta name="description" content="Yang Huang - PhD candidate working on generative models, reinforcement learning, and discrete optimization, currently developing a unified QUBO solver with graph attention and mixture of experts.">
+  <meta name="description" content="Yang Huang - PhD candidate researching neural combinatorial optimization, unified QUBO solvers, and LLM capability diagnosis and teaching transfer for optimization modeling.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -41,6 +41,12 @@
         and dynamically routed experts to solve all three tasks with one shared model.
       </p>
       <p>
+        I also study the reliability of LLM-assisted operations research modeling. Starting from
+        failures in natural-language-to-optimization tasks, I use behavioral diagnostics and
+        controlled fine-tuning to investigate parameter extraction, index binding, representation
+        conversion, and how targeted teaching transfers to unseen questions.
+      </p>
+      <p>
         I am also learning about quantitative finance and trading, with a particular focus on how
         machine learning and optimization methods can be applied to portfolio construction,
         constrained allocation, market simulation, and decision-making under uncertainty.
@@ -66,6 +72,8 @@
         <span>Optimal Transport</span>
         <span>Stochastic Control</span>
         <span>Mixture of Experts</span>
+        <span>LLMs for Optimization Modeling</span>
+        <span>LLM Evaluation and Fine-Tuning</span>
         <span>Local Search</span>
       </div>
     </section>
@@ -131,6 +139,17 @@
           <li>Extended X2GNN with shared GIN aggregation and dynamically routed experts for graph and cross-particle attention.</li>
           <li>Trained on approximately 250-node graphs and tested one checkpoint on 3,000 graphs; all six mean scores differed from single-task X2GNN by less than 0.54% under matched candidate budgets and identical greedy postprocessing.</li>
           <li>Evaluated frozen-model transfer on 297 weighted MaxCut / Max-2-SAT instances, with objective checks and heuristic baselines; transfer quality depends on the coefficient distribution.</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <h3>LLM Capability Diagnosis and Teaching Transfer for Optimization Modeling</h3>
+        <p class="status">Research in progress</p>
+        <ul>
+          <li>Trace failures in natural-language-to-optimization tasks to semantic interpretation, parameter extraction, index binding, and representation conversion, distinguishing formulation correctness from solver success.</li>
+          <li>Built inventory-cost, period-index, and array-generation diagnostics from OptMATH cases using Qwen3-8B, varying rules, context, output requirements, and thinking settings.</li>
+          <li>Completed a cost-only versus joint period-and-cost teaching comparison with three paired training seeds and 128 held-out cost questions: despite perfect training fit in all six runs, joint supervision scored 2.34 percentage points lower on average in this setting.</li>
+          <li>Currently designing controls for model initialization, background data, output format, and token-level loss allocation; tracking transfer and regressions before validating improvements on full modeling tasks.</li>
         </ul>
       </article>
     </section>
